@@ -8,11 +8,11 @@
     "check": "tsc -p ."
   },
   "devDependencies": {
-    "@wix/ecom": "1.0.2677",
+    "@wix/ecom": "1.0.2706",
     "@wix/editor-elements-semantic-classnames": "file:./empty",
     "@wix/essentials": "1.0.15",
     "@wix/wix-code-common": "file:./empty",
-    "@wix/wix-code-types": "2.0.14812",
+    "@wix/wix-code-types": "2.0.14813",
     "typescript": "6.0.3"
   },
   "overrides": {
