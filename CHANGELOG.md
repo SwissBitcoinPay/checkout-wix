@@ -3,6 +3,19 @@
 Versions of sattle.me Checkout for Wix ([semantic versioning](https://semver.org)); tags are
 `vX.Y.Z`.
 
+## 1.0.1 - 2026-12-31
+
+- The sattle.me SDK `@sattleme/checkout` 1.0.1, bundled, with `ws` 8.23.4, which fixes four
+  denial-of-service vulnerabilities:
+  [GHSA-w7p6-25gg-jppr](https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr),
+  [GHSA-rx28-c24h-x234](https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234),
+  [GHSA-25qv-j4h4-x525](https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525)
+  and
+  [GHSA-8862-65x6-997w](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w).
+- `@noble/ciphers` 2.5.0, `@noble/curves` 2.5.2 and `@noble/hashes` 2.5.1, bundled with it.
+- Hardened input parsing, in the SDK.
+- To update a site, replace `backend/sattleme-plugin.js` with this version's, and publish.
+
 ## 1.0.0 - 2026-11-24
 
 First version: a payment provider for Wix sites (Velo's Payment Provider service plugin), paid in

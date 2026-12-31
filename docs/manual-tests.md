@@ -52,7 +52,7 @@ and the merchant, not the plugin's (the status page and the site's logs give the
 4. Open `https://<site>/_functions/sattlemeCheckoutStatus`: a form, under the sattle.me logo, which
    says under its field that the token has 32 characters or more (a shorter one is not sent: the
    browser's minlength, without a message, measured). A wrong token of 32 characters: "Wrong token".
-   The right one: the page shows the logo, the versions (plugin, SDK and specification 1.0.0) and
+   The right one: the page shows the logo, the versions (plugin and SDK 1.0.1, specification 1.0.0) and
    the Node.js version the site's backend runs (note it: Wix does not document it; v18.17.1 when
    measured in October and on 23 November 2026), the business, its bounds and its lot, "Customers'
    payment page" with the site's address, and "The job has not run yet" or the job's last runs. It
