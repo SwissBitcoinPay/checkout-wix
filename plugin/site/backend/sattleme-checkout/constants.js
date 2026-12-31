@@ -2,10 +2,10 @@
 // sattlemeCheckout, SattlemeCheckout): another plugin's names never touch them.
 // ECMAScript 2020 syntax only, in every file of this folder: the level Wix documents for site code.
 
-export const PLUGIN_VERSION = "1.0.0";
+export const PLUGIN_VERSION = "1.0.1";
 // The SDK the bundle (checkout-sdk.js) holds, and the specification it follows: sdk/PIN.json's
 // (the build refuses others).
-export const SDK_VERSION = "1.0.0";
+export const SDK_VERSION = "1.0.1";
 export const SPEC_VERSION = "1.0.0";
 
 // Secrets Manager: the integration key (required) and the status page's token (optional).

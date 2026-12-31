@@ -5,21 +5,22 @@ through Wix's checkout): **Bitcoin, in Lightning or on-chain, paid straight to t
 [sattle.me](https://sattle.me) wallet**, on a payment page the site serves itself. sattle.me runs no
 server: the plugin runs in the merchant's own site (Velo site code), which holds the integration's
 secret key and calls the sattle.me SDK,
-[`@sattleme/checkout`](https://github.com/sattleme/checkout-node) 1.0.0, pinned in `sdk/`. The
+[`@sattleme/checkout`](https://github.com/sattleme/checkout-node) 1.0.1, pinned in `sdk/`. The
 protocol is specified in [sattleme/checkout-spec](https://github.com/sattleme/checkout-spec)
 (`SPEC.md`, version 1.0.0), and the plugin's conformance comes from the SDK's (`PORTING.md`,
 "Packages that depend on an SDK"). The key can make invoices that pay the merchant, never spend the
 funds.
 
-**Status: version 1.0.0, on `@sattleme/checkout` 1.0.0.** The automated tests run the plugin
+**Status: version 1.0.1, on `@sattleme/checkout` 1.0.1.** The automated tests run the plugin
 against fakes of Wix's modules, and with the SDK's real bundle, on Node 18.17.1 (the one a Wix
 site's backend runs: measured) and on Node 20 to 26. **The plugin 1.0.0 ran on a real Wix site on
 23 November 2026** (a development site, classic editor with Velo, Node v18.17.1), with real
-payments, first from the same sources merged into one file by hand, then from this release's six
-files, with its plugin's file under an earlier name; what each showed is fixed in this version,
-the last fixes still to be confirmed on a real site ([What was measured on
-Wix](#what-was-measured-on-wix)). What Wix itself does was first measured on a Wix development
-site from 14 to 16 October 2026, with an earlier build of this plugin (`9c92b51`).
+payments, first from the same sources merged into one file by hand, then from its release's six
+files, with its plugin's file under an earlier name; what each showed is fixed in 1.0.0, the last
+fixes still to be confirmed on a real site ([What was measured on
+Wix](#what-was-measured-on-wix)). 1.0.1 updates the SDK alone, and has not run
+on a real site yet. What Wix itself does was first measured on a Wix development site from 14 to 16
+October 2026, with an earlier build of this plugin (`9c92b51`).
 
 - [How it works](#how-it-works)
 - [Requirements](#requirements)
@@ -840,16 +841,15 @@ A call cut by its deadline is safe: an invoice whose creation was cut is resumed
 is made again at the page's next view or the job's next run. When Wix asks again for a transaction
 whose first call is still making its invoice, the second call waits up to 9 s for its answer.
 Measured on a Wix site in October 2026, with the SDK's release before its renaming (numbered 1.0.0
-then, under another package name: not this SDK 1.0.0): `merchant()` answered in 0.25 s, and the whole invoice
+then, under another package name: not `@sattleme/checkout` 1.0.0): `merchant()` answered in 0.25 s, and the whole invoice
 creation, emulated against real relays, took 0.7 s.
 
 ## Versions and dependencies
 
-- **The SDK**: `@sattleme/checkout` **1.0.0**, from sattleme/checkout-node at `3085eb4`, which
+- **The SDK**: `@sattleme/checkout` **1.0.1**, from sattleme/checkout-node at `3b25326`, which
   implements **checkout-spec 1.0.0** (the specification's commit `1bd7966`, which the SDK pins).
   `sdk/` holds the tarball `npm pack` made from a clean clone at that commit (the same bytes with
-  Node 22.23.5 and npm 10.9.9, and with Node 24.22.3 and npm 11.19.1; the same bytes, and so the
-  same integrity, as the 1.0.0 that npm's registry publishes), and `sdk/PIN.json` its repository, commit, version, SHA-256, and the SHA-256 of each file it
+  npm 11.21.3 and npm 10.9.9, on Node 26.14.0), and `sdk/PIN.json` its repository, commit, version, SHA-256, and the SHA-256 of each file it
   holds. `package.json` installs it from that file, so that `package-lock.json` records its
   integrity; the build bundles what it installed ([Development](#development), "The pinned SDK").
 - **Wix's runtime**: Node **18.17.1**, measured on a Wix site's backend (October 2026; again on 23
@@ -886,12 +886,12 @@ packages in `backend/sattleme-checkout/checkout-sdk.js`, CommonJS), from the loc
 
 | Package              | Version | License | npm integrity (SHA-512)                                                                    | Tarball SHA-256                                                    |
 | -------------------- | ------- | ------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `@sattleme/checkout` | 1.0.0   | MIT     | `AASIOefXCj/6h1vjtdpBVonyYzOzVU9EyQ2HTN3QpypDf37jqn4OJ9if5EQO+OBCu8YL7rJ49RBNkb/rYLxh0A==` | `bba51ccd0c2ad8f82393d97db2edc1f097d67e998daf6f775a7907bf46f63856` |
+| `@sattleme/checkout` | 1.0.1   | MIT     | `lLnNq/4t4gKxA1RfPZOtZGXu/9Tz3vii1oKhfJTbeq6f1NCJC1+MUAYju+rdIpNQijmGTcWUZzmHNurSHH2yPw==` | `de24fee4f228b0b86ce72e7bdc502bd1e7dc011469735822e7b32ad01f0063d0` |
 | `uqr`                | 0.1.3   | MIT     | `0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==` | `5636ef70bfb9f2685d885a4c0fbfe53fec9d6e8346361bd3f149146f1a9ec1af` |
-| `ws`                 | 8.23.0  | MIT     | `wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==` | `b8bd105a274ae9ca114f8c6ce4d9dbb0c764fe5118ba633c557e1703e297c587` |
-| `@noble/curves`      | 2.4.0   | MIT     | `P4/62zrgfH33CneE3Dn4WhJVA22YUU0eR51wKIan4NVRvwsA0YnPTwWGpNbpuacSujmSFLvyzpyuR30+fbq2Ew==` | `55279c71b0201d6c0e58d0206d15825359e02a3932f326ba7b7909ac2d334aa9` |
-| `@noble/hashes`      | 2.4.0   | MIT     | `X5XaVWZIBCT7HHZGm5I7ZQXDwLG+bGXuSrMQAW+7Zvl87h1kmc1ZB1VSRJcpUfoUrGQp4Fkoxm5kZ+Ms+aW+eA==` | `e1946149b780017b2564fcc092cb01c04e1d7f20627d0296c17da8868f4436dc` |
-| `@noble/ciphers`     | 2.4.0   | MIT     | `AnjFn0Jv92laAkvMrghlFZq4qQCIN/4DxFV/eooqtC2YTjB7kBeLMS2T9KJX4Dn+ZVXLOwK0lSgqDtx9gvxtiw==` | `4a398bcc280c8742d474f9162f6d3c153e52ab1078e8ab592b4720410fb3c3e9` |
+| `ws`                 | 8.23.4  | MIT     | `fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==` | `59990f8b4b3109a7ad3ce00796bf5bfc59a87e2897e9d104b799e0517339ac76` |
+| `@noble/curves`      | 2.5.2   | MIT     | `3bU/EFdhd0MOqZOtnbY3LleUMT4ZFoGJxSWo8vZkmDnsxcQ3iUPHJ0F9PV6nQHo3RAaAG9VGy/OJYQUCk93meQ==` | `3ff0c93cd8d47161526abf152a3fbdb6abb1aa1ae93b7dd81823c7748fbaf8e1` |
+| `@noble/hashes`      | 2.5.1   | MIT     | `mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==` | `18479df876992847d34781934b9a516afe86288718e34b7b320fbb02a01254ce` |
+| `@noble/ciphers`     | 2.5.0   | MIT     | `8GB6VZwFrAex77/Mu3UBHhoTKxod8lc0yXxoGyhhyp9uXDLBVE4LoIQCJyOcQInmU7s7GcT0jqa3Vm7aTu7Xww==` | `4a3951c6f4522be9589dea91bd483486692286b739bd672a53bb2dec77f9c69f` |
 
 The packages the SDK requires are those its own `package.json` pins, at exact versions. The QR code
 encoder of the payment page, [uqr](https://github.com/unjs/uqr) (UnJS; its algorithm is Project
@@ -920,8 +920,8 @@ Lightning; paid on-chain; on-chain in part, then the rest in Lightning; on-chain
 expired; expired with nothing paid; a refund (refused: Wix showed its own message, as
 [Payments and orders](#payments-and-orders) says); no key; the integration removed; the site's
 address unknown; a customer's contact deleted while their payment was being confirmed; contacts
-merged. It ran the same sources as this release, merged by esbuild into one file of the plugin's
-15 modules, not this release's files. What it showed, and what 1.0.0 does since:
+merged. It ran the same sources as 1.0.0, merged by esbuild into one file of the plugin's
+15 modules, not the release's files. What it showed, and what 1.0.0 does since:
 
 - Wix refused the task of an underpayment that expired (`INVALID_ARGUMENT: "task.description" has
 size 624, expected 500 or less`): no task was made, its record stayed `report.task: "sending"`,
@@ -948,7 +948,7 @@ size 624, expected 500 or less`): no task was made, its record stayed `report.ta
   refused number of minutes or site address "A technical problem occurred"; a status token
   shorter than 32 characters was not sent, without a message (the form now says it).
 
-**A recheck of the release's files** (`06a3f38`, its plugin's file then named
+**A recheck of 1.0.0's files** (`06a3f38`, its plugin's file then named
 `backend/sattleme-checkout.js`), on the same site and Node v18.17.1: the six files installed, their
 imports (Wix's modules, Node's own) loaded; Wix sent `X-Frame-Options: DENY`, and a browser
 refused the payment page in a frame; a payment in Lightning, its preimage verified; an
@@ -960,8 +960,8 @@ by side under nearly the same name, took a paste meant for the other (the plugin
 SHA-256); and the erased payment's record still held its Lightning invoice, its verify URL and its
 page's address (erased now).
 
-**Not measured on Wix yet**: those two fixes; the job at `/sattleme-plugin.js`; the minutes'
-label, the task's states on the status page when Wix refuses one, the token's hint; the owner's
+**Not measured on Wix yet**: 1.0.1, which updates the SDK alone; those two fixes; the job at
+`/sattleme-plugin.js`; the minutes' label, the task's states on the status page when Wix refuses one, the token's hint; the owner's
 notification in the Wix app; and the cases of [docs/manual-tests.md](docs/manual-tests.md) the
 tests did not run (among them the page's meta refresh and stylesheet on phones, an overpayment,
 on-chain in two transactions, the merchant's tolerance and acceptance, an order edited, two

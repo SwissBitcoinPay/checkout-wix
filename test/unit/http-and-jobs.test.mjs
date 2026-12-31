@@ -574,7 +574,7 @@ test("the status page: a form; the page with the token alone, which never goes i
     "40 on-chain addresses",
     "Time to pay an invoice: 20 minutes (the connection&#39;s setting).",
     payment.data.ref,
-    `plugin 1.0.0, SDK 1.0.0, checkout-spec 1.0.0; the site&#39;s backend runs Node ${process.version}.`,
+    `plugin 1.0.1, SDK 1.0.1, checkout-spec 1.0.0; the site&#39;s backend runs Node ${process.version}.`,
     "The job has not run yet"
   ]) {
     assert.ok(page.body.includes(part), part);
