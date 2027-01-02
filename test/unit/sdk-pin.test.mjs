@@ -20,7 +20,7 @@ const pin = JSON.parse(readFileSync(join(root, "sdk", "PIN.json"), "utf8"));
 test("sdk/ is the copy PIN.json pins, and package-lock.json installs it", () => {
   assert.deepEqual(checkCopy(), []);
   assert.equal(pin.name, "@sattleme/checkout");
-  assert.equal(pin.repository, "https://github.com/sattleme/checkout-node");
+  assert.equal(pin.repository, "https://github.com/SwissBitcoinPay/checkout-node");
   assert.equal(tarballName(pin.version), `sattleme-checkout-${pin.version}.tgz`);
   // The bundle is built from what npm installed: that tarball's dist/, unchanged.
   const installed = readFileSync(

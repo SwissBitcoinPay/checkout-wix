@@ -5,8 +5,8 @@ through Wix's checkout): **Bitcoin, in Lightning or on-chain, paid straight to t
 [sattle.me](https://sattle.me) wallet**, on a payment page the site serves itself. sattle.me runs no
 server: the plugin runs in the merchant's own site (Velo site code), which holds the integration's
 secret key and calls the sattle.me SDK,
-[`@sattleme/checkout`](https://github.com/sattleme/checkout-node) 1.0.1, pinned in `sdk/`. The
-protocol is specified in [sattleme/checkout-spec](https://github.com/sattleme/checkout-spec)
+[`@sattleme/checkout`](https://github.com/SwissBitcoinPay/checkout-node) 1.0.1, pinned in `sdk/`. The
+protocol is specified in [SwissBitcoinPay/checkout-spec](https://github.com/SwissBitcoinPay/checkout-spec)
 (`SPEC.md`, version 1.0.0), and the plugin's conformance comes from the SDK's (`PORTING.md`,
 "Packages that depend on an SDK"). The key can make invoices that pay the merchant, never spend the
 funds.
@@ -846,7 +846,7 @@ creation, emulated against real relays, took 0.7 s.
 
 ## Versions and dependencies
 
-- **The SDK**: `@sattleme/checkout` **1.0.1**, from sattleme/checkout-node at `3b25326`, which
+- **The SDK**: `@sattleme/checkout` **1.0.1**, from SwissBitcoinPay/checkout-node at `3b25326`, which
   implements **checkout-spec 1.0.0** (the specification's commit `1bd7966`, which the SDK pins).
   `sdk/` holds the tarball `npm pack` made from a clean clone at that commit (the same bytes with
   npm 11.21.3 and npm 10.9.9, on Node 26.14.0), and `sdk/PIN.json` its repository, commit, version, SHA-256, and the SHA-256 of each file it
@@ -1049,7 +1049,7 @@ npm run types   # the built modules against Velo's types (after npm run build)
   gets its six site files, each as its own asset (not the archive).
 - **The pinned SDK.** `node scripts/sdk.mjs check` (in `npm run check`, and a test) checks `sdk/`
   file for file against `PIN.json`, and that the lockfile installs it. To take another version,
-  clone sattleme/checkout-node, check out its commit, then `node scripts/sdk.mjs import <clone>`:
+  clone SwissBitcoinPay/checkout-node, check out its commit, then `node scripts/sdk.mjs import <clone>`:
   it requires a clean clone, packs it (`npm ci --ignore-scripts`, `npm pack`), replaces `sdk/`,
   writes `PIN.json` and installs the tarball. Then set `SDK_VERSION` and `SPEC_VERSION` in
   `plugin/site/backend/sattleme-checkout/constants.js` (the build refuses others), take the
