@@ -23,9 +23,9 @@ keys.
   leak the integration key or the status page's token, or to reach another host than the
   merchant's relays and the services the protocol names.
 - A flaw in the SDK it bundles goes to
-  [sattleme/checkout-node](https://github.com/sattleme/checkout-node/security), and one in the
+  [SwissBitcoinPay/checkout-node](https://github.com/SwissBitcoinPay/checkout-node/security), and one in the
   protocol itself (a rule of `SPEC.md` that, followed as written, is unsafe) to
-  [sattleme/checkout-spec](https://github.com/sattleme/checkout-spec/security), through the same
+  [SwissBitcoinPay/checkout-spec](https://github.com/SwissBitcoinPay/checkout-spec/security), through the same
   channels.
 
 We will acknowledge your report, keep you informed, and credit you when the fix is published,

@@ -1,8 +1,8 @@
-// The pinned copy of the SDK: sdk/ holds the package of sattleme/checkout-node that `npm pack`
-// makes from a clean clone at one commit, unchanged (for 1.0.0, the same bytes as npm's), and
-// sdk/PIN.json says which commit it comes from, with the SHA-256 of the tarball and of each file it
-// holds. package.json installs that tarball (`file:`), so that package-lock.json records its
-// integrity; the build bundles what it installed (scripts/build.mjs).
+// The pinned copy of the SDK: sdk/ holds the package of SwissBitcoinPay/checkout-node that
+// `npm pack` makes from a clean clone at one commit, unchanged (for 1.0.0, the same bytes as
+// npm's), and sdk/PIN.json says which commit it comes from, with the SHA-256 of the tarball and of
+// each file it holds. package.json installs that tarball (`file:`), so that package-lock.json
+// records its integrity; the build bundles what it installed (scripts/build.mjs).
 //
 //   node scripts/sdk.mjs check
 //       Whether sdk/ is PIN.json's, file for file, the tarball's own files included, and whether
@@ -32,7 +32,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 
-export const REPOSITORY = "https://github.com/sattleme/checkout-node";
+export const REPOSITORY = "https://github.com/SwissBitcoinPay/checkout-node";
 export const NAME = "@sattleme/checkout";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const COPY = join(ROOT, "sdk");

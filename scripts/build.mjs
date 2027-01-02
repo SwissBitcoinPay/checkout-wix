@@ -221,9 +221,9 @@ function banner(packages, merged) {
     ...(merged
       ? [
           `// sattle.me Checkout for Wix ${manifest.version}: the whole plugin in one file, its modules`,
-          "// (plugin/site/backend/sattleme-checkout/ of github.com/sattleme/checkout-wix, MIT), the SDK",
-          "// and the QR code encoder, merged by checkout-wix's scripts/build.mjs with esbuild",
-          `// ${esbuild.version}, target ${TARGET}, an ES module, from these packages (package-lock.json),`
+          "// (plugin/site/backend/sattleme-checkout/ of github.com/SwissBitcoinPay/checkout-wix, MIT),",
+          "// the SDK and the QR code encoder, merged by checkout-wix's scripts/build.mjs with",
+          `// esbuild ${esbuild.version}, target ${TARGET}, an ES module, from these packages (package-lock.json),`
         ]
       : [
           "// sattle.me Checkout for Wix: the bundle of the SDK and the QR code encoder, built by",
